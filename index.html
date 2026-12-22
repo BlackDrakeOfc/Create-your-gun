@@ -1,0 +1,404 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Custom Weapon Studio</title>
+<style>
+:root{color-scheme:dark}
+.step-count{white-space:nowrap}
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--bg:#090b11;--panel:#111520;--panel2:#171d2a;--line:#293144;--muted:#8993a8;--text:#f1f3f8;--accent:#a78bfa;--accent2:#6ee7f9;--good:#75e0bd}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;color:var(--text);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 50% -20%,#22213a 0,transparent 50%),var(--bg);min-height:100vh;overflow-x:hidden}
+.ambient{position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(110px);opacity:.13;pointer-events:none;z-index:0}.ambient-one{background:#805ad5;top:20%;left:-230px}.ambient-two{background:#18a8b8;right:-250px;bottom:5%}
+.topbar{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,24px);position:relative;z-index:1;background:#080a10aa;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;color:#f4f2ff;text-decoration:none;font-size:12px;letter-spacing:2px;font-weight:600}.brand b{color:var(--accent)}.brand-mark{display:grid;place-items:center;width:30px;height:30px;border:1px solid #a78bfa88;border-radius:9px;color:var(--accent);font-size:18px}.top-tag,.eyebrow,.side-heading{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700}
+.shell{max-width:1180px;margin:0 auto;padding:58px 28px 26px;position:relative;z-index:1}.hero{max-width:720px;margin:0 auto 42px;text-align:center}.eyebrow{color:var(--accent);display:flex;align-items:center;justify-content:center;gap:9px}.pulse{width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 12px var(--good)}h1{font:800 clamp(42px,7vw,70px)/.98 'Barlow Condensed',sans-serif;letter-spacing:.5px;margin:18px 0 14px;text-transform:uppercase}h1 span{color:var(--accent)}.hero p{color:#a9b1c2;line-height:1.7;font-size:14px;max-width:600px;margin:0 auto}.hero-line{display:flex;justify-content:center;align-items:center;gap:13px;margin-top:24px;color:#7f899e;font-size:9px;letter-spacing:1.5px;font-weight:700}.hero-line i{width:3px;height:3px;background:var(--accent);border-radius:50%}
+.workspace{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:stretch}.sidebar,.panel{background:linear-gradient(145deg,#141a27f2,#0f131df2);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 70px #0005}.sidebar{padding:24px 20px;display:flex;flex-direction:column}.side-heading{font-size:9px}.progress-number{display:flex;align-items:baseline;gap:8px;margin:22px 0 12px}.progress-number strong{font:700 36px 'Barlow Condensed';color:var(--accent)}.progress-number span{font-size:11px;color:var(--muted)}.progress-track{height:5px;border-radius:8px;background:#272e3d;overflow:hidden}.progress-track div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+.step-list{display:grid;gap:5px;margin-top:25px}.step-link{border:0;background:transparent;color:#929caf;text-align:left;padding:10px 9px;border-radius:8px;font:500 11px 'DM Sans';display:flex;gap:10px;align-items:center;cursor:pointer}.step-link .num{width:21px;height:21px;border:1px solid #394256;border-radius:6px;display:grid;place-items:center;font-size:9px}.step-link.active{background:#a78bfa18;color:#e7ddff}.step-link.active .num{border-color:var(--accent);color:var(--accent)}.step-link.done .num{background:#75e0bd20;border-color:#75e0bd;color:var(--good)}.side-note{border-top:1px solid var(--line);margin-top:auto;padding-top:18px;color:#778197;font-size:10px;line-height:1.6}.side-note span{color:var(--accent);font-size:16px;margin-right:5px}
+.panel{padding:30px 34px;min-height:590px;display:flex;flex-direction:column}.panel-top{display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:22px}.panel-top .eyebrow{justify-content:flex-start;font-size:9px}.panel h2{font:700 30px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.5px;margin:7px 0 0}.step-count{font:700 23px 'Barlow Condensed';color:#e8e8f1}.step-count span{font-size:13px;color:#687389}.panel-content{padding:25px 0;flex:1}.intro-copy{font-size:13px;color:#9da7ba;line-height:1.65;margin:0 0 20px}.field-label{font-size:10px;letter-spacing:1.5px;color:#aeb7c8;font-weight:700;margin:22px 0 10px;display:block}.text-input,.text-area{width:100%;background:#0b0f18;border:1px solid #30394d;border-radius:10px;padding:13px 14px;color:var(--text);font:13px 'DM Sans';outline:none;transition:border .2s}.text-input:focus,.text-area:focus{border-color:var(--accent)}.text-area{min-height:115px;resize:vertical;line-height:1.6}.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice{position:relative;min-height:76px;border:1px solid #30394b;background:linear-gradient(145deg,#171e2b,#111722);border-radius:11px;padding:14px 14px 13px 43px;text-align:left;color:#d8deeb;cursor:pointer;transition:.18s;font:600 12px 'DM Sans'}.choice:hover{border-color:#8170bd;transform:translateY(-1px)}.choice .choice-index{position:absolute;left:13px;top:14px;width:19px;height:19px;border:1px solid #46516a;border-radius:6px;display:grid;place-items:center;font-size:9px;color:#9ba6bb}.choice.selected{border-color:var(--accent);background:linear-gradient(145deg,#30284b,#171b2a);box-shadow:inset 0 0 0 1px #a78bfa22}.choice.selected .choice-index{background:var(--accent);color:#100d1a;border-color:var(--accent)}.choice small{display:block;color:#8590a6;font-weight:400;font-size:10px;line-height:1.4;margin-top:5px}.panel-footer{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:12px}.btn{border:1px solid transparent;border-radius:9px;padding:12px 17px;font:700 11px 'DM Sans';letter-spacing:.3px;cursor:pointer;transition:.2s}.btn:disabled{opacity:.35;cursor:not-allowed}.btn-quiet{background:transparent;color:#a6afc1;border-color:#343d50}.btn-quiet:hover{background:#ffffff08}.btn-primary{background:linear-gradient(110deg,#a78bfa,#7c8df7);color:#11101a;box-shadow:0 6px 20px #8b70ec30}.btn-primary:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}.btn-primary span{margin-left:12px;font-size:15px}
+.category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.category-card{border:1px solid #30394b;background:linear-gradient(145deg,#1a2130,#111722);border-radius:13px;padding:22px;text-align:left;color:var(--text);cursor:pointer;min-height:145px}.category-card .symbol{font-size:25px;color:var(--accent);display:block;margin-bottom:13px}.category-card b{font:700 19px 'Barlow Condensed';text-transform:uppercase}.category-card small{display:block;color:#8792a7;margin-top:7px;font-size:10px;line-height:1.5}.category-card.selected{border-color:var(--accent);background:#29223e}
+.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.summary-item{padding:12px;border:1px solid #2d3548;border-radius:9px;background:#0d121c}.summary-item span{display:block;color:#8994a9;font-size:9px;letter-spacing:1px;margin-bottom:6px;text-transform:uppercase}.summary-item b{font-size:11px;font-weight:600}.summary-head{padding:18px;border:1px solid #4a3c70;background:linear-gradient(120deg,#2b2442,#131927);border-radius:12px;margin-bottom:14px}.summary-head small{color:#b9a8ef;font-size:9px;letter-spacing:1.5px}.summary-head h3{font:700 27px 'Barlow Condensed';margin:7px 0 0;text-transform:uppercase}.summary-extra{margin-top:12px;padding:14px;border:1px dashed #596078;border-radius:9px;color:#aeb8c9;font-size:11px;line-height:1.6}.toast{color:var(--good);font-size:11px;margin-top:12px;min-height:16px}
+footer{text-align:center;color:#515b70;font-size:9px;letter-spacing:2px;margin:26px 0 0}footer span{color:var(--accent);padding:0 7px}
+@media(max-width:800px){.shell{padding:38px 16px 22px}.workspace{grid-template-columns:1fr}.sidebar{padding:16px}.step-list{grid-template-columns:repeat(3,1fr);margin-top:15px}.step-link{font-size:0;justify-content:center;padding:6px}.step-link .num{font-size:9px}.side-note{display:none}.progress-number{margin:10px 0}.panel{padding:23px 20px;min-height:560px}.top-tag{display:none}}
+@media(max-width:520px){.choice-grid,.summary-grid{grid-template-columns:1fr}.category-grid{grid-template-columns:1fr}.hero-line{gap:7px;font-size:8px}.panel h2{font-size:26px}.panel{padding:20px 16px}.choice{min-height:65px}.step-list{grid-template-columns:repeat(6,1fr)}}
+
+    body{isolation:isolate}
+    .fx-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+    .fx-bg::before{content:"";position:absolute;inset:0;
+      background:
+        radial-gradient(60vmax 45vmax at 15% 0%,rgba(124,77,255,.28),transparent 65%),
+        radial-gradient(55vmax 45vmax at 95% 90%,rgba(0,200,255,.18),transparent 65%)}
+    .fx-bg::after{content:"";position:absolute;inset:-48px;
+      background-image:linear-gradient(rgba(160,150,255,.09) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(160,150,255,.09) 1px,transparent 1px);
+      background-size:48px 48px;
+      -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%);
+      mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%);
+      animation:fx-grid 8s linear infinite}
+    @keyframes fx-grid{to{transform:translate(48px,48px)}}
+    #fxCanvas{position:absolute;inset:0;width:100%;height:100%}
+    .panel,.sidebar{background-image:radial-gradient(320px circle at var(--mx,-999px) var(--my,-999px),rgba(150,120,255,.14),transparent 70%),linear-gradient(145deg,#141a27f2,#0f131df2)}
+    .hero h1 span{display:inline-block;transition:text-shadow .3s,transform .3s}
+    .hero h1 span:hover{transform:scale(1.04);text-shadow:0 0 28px rgba(150,120,255,.9)}
+    .btn{transition:transform .15s,box-shadow .2s}
+    .btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,77,255,.3)}
+    .btn:not(:disabled):active{transform:scale(.96)}
+    .fx-in{animation:fx-in .4s ease both}
+    @keyframes fx-in{from{opacity:0;transform:translateY(12px)}}
+    .fx-tools{position:fixed;right:14px;bottom:14px;z-index:20;display:flex;gap:8px}
+    .fx-tools a{text-decoration:none}
+    .fx-tools a,.fx-tools button{font:inherit;font-size:13px;color:#fff;background:rgba(20,18,38,.88);border:1px solid rgba(160,140,255,.45);border-radius:99px;padding:10px 14px;cursor:pointer}
+    .fx-tools a:hover,.fx-tools button:hover{border-color:#b7a6ff}
+    footer{padding-bottom:70px}
+    @media (prefers-reduced-motion:reduce){.fx-bg::after,.fx-in{animation:none}}
+  </style>
+
+  <div class="fx-bg" aria-hidden="true"><canvas id="fxCanvas"></canvas></div>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Custom Weapon Studio início">
+      <span class="brand-mark">✦</span><span>CUSTOM <b>WEAPON</b> STUDIO</span>
+    </a>
+    <span class="top-tag">ESTÚDIO DE CONCEITOS</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> LABORATÓRIO CRIATIVO</div>
+      <h1>Crie algo <span>lendário.</span></h1>
+      <p>Monte a identidade visual da sua próxima arma fictícia. Escolha a categoria, responda ao questionário e finalize com seu toque pessoal.</p>
+      <div class="hero-line"><span>10 ETAPAS</span><i></i><span>5 OPÇÕES POR ETAPA</span><i></i><span>EXTRA OPCIONAL</span></div>
+    </section>
+
+    <section class="workspace">
+      <aside class="sidebar">
+        <div class="side-heading">PROGRESSO DO PROJETO</div>
+        <div class="progress-number"><strong id="progressPercent">0%</strong><span>concluído</span></div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <nav class="step-list" id="stepList" aria-label="Etapas do questionário"></nav>
+        <div class="side-note"><span>✧</span> Suas escolhas definem a estética, os materiais e a personalidade do conceito.</div>
+      </aside>
+
+      <section class="panel">
+        <div class="panel-top">
+          <div><div class="eyebrow" id="stepKicker">CONFIGURAÇÃO INICIAL</div><h2 id="stepTitle">Escolha sua categoria</h2></div>
+          <div class="step-count" id="stepCount">00 <span>/ 11</span></div>
+        </div>
+        <div class="panel-content" id="panelContent"></div>
+        <div class="panel-footer">
+          <button class="btn btn-quiet" id="backBtn" type="button">← Voltar</button>
+          <button class="btn btn-primary" id="nextBtn" type="button">Continuar <span>→</span></button>
+        </div>
+      </section>
+    </section>
+    <footer> CUSTOM WEAPON STUDIO <span>•</span> FERRAMENTA DE CONCEITOS FICTÍCIOS <span>•</span> <a href="https://open.spotify.com/track/5aN1HtlGXxADLVvIPxxdxd" target="_blank" rel="noopener" style="color:#a78bfa">OUVIR A TRILHA NO SPOTIFY ↗</a></footer>
+  </main>
+
+  <div class="fx-tools">
+    <a href="https://open.spotify.com/track/5aN1HtlGXxADLVvIPxxdxd" target="_blank" rel="noopener">▶ Spotify</a>
+    <button type="button" id="fxMusic" aria-pressed="false">🎵 Música</button>
+    <button type="button" id="fxSound" aria-pressed="false">🔇 Som</button>
+  </div>
+
+  <script>
+const common = [
+  {title:"Design principal", kicker:"IDENTIDADE VISUAL", desc:"Qual será a aparência geral da criação?", options:["Clássico e elegante","Moderno e sofisticado","Robusto e imponente","Futurista e experimental","Orgânico e sobrenatural"]},
+  {title:"Energia ou efeito", kicker:"ASSINATURA ENERGÉTICA", desc:"Que manifestação visual acompanhará a arma?", options:["Chamas incandescentes","Descargas elétricas","Aura sombria","Brilho luminoso","Sem energia aparente"]},
+  {title:"Estilo artístico", kicker:"DIREÇÃO DE ARTE", desc:"Qual linguagem visual guiará o projeto?", options:["Realista","Cyberpunk","Militar / tático fictício","Fantasia medieval","Futurista / sci-fi"]},
+  {title:"Material predominante", kicker:"MATERIAIS", desc:"Qual material terá maior destaque na aparência?", options:["Aço escurecido","Metal cromado","Titânio acetinado","Cristal fantástico","Material fictício tecnológico"]},
+  {title:"Paleta de cores", kicker:"IDENTIDADE CROMÁTICA", desc:"Escolha a combinação de cores principal.", options:["Preto e vermelho","Branco e dourado","Prata e azul","Preto e roxo","Verde e grafite"]},
+  {title:"Detalhamento", kicker:"ORNAMENTAÇÃO", desc:"Como serão os detalhes decorativos?", options:["Minimalista e limpo","Runas e símbolos","Linhas geométricas","Gravações ornamentais","Detalhamento complexo"]},
+  {title:"Acabamento", kicker:"TEXTURA E SUPERFÍCIE", desc:"Qual será a aparência do acabamento?", options:["Metal polido","Metal escovado","Fosco e discreto","Envelhecido e desgastado","Brilhante e iridescente"]},
+  {title:"Elemento especial", kicker:"PONTO DE DESTAQUE", desc:"Qual detalhe visual será a assinatura da arma?", options:["Cristal decorativo central","Núcleo de luz fictício","Emblema ou brasão","Filigranas e entalhes","Elemento orgânico fantástico"]},
+  {title:"Efeitos visuais", kicker:"PRESENÇA EM CENA", desc:"Como os efeitos aparecerão nas ilustrações?", options:["Partículas flutuantes","Aura ao redor da arma","Faíscas estilizadas","Fumaça ou névoa colorida","Distorção visual fantástica"]},
+  {title:"Personalidade", kicker:"CARÁTER DO DESIGN", desc:"Que impressão a arma deve transmitir?", options:["Elegante e refinada","Ameaçadora e imponente","Misteriosa e enigmática","Majestosa e lendária","Caótica e excêntrica"]}
+];
+const variants = {
+  "Arma de fogo": [
+    ["Silhueta compacta","Silhueta clássica","Perfil angular futurista","Estrutura robusta estilizada","Design ornamental"],
+    ["Brilho no núcleo decorativo","Linhas luminosas externas","Aura concentrada","Partículas ao redor","Sem emissão visível"],
+    ["Retro-futurista","Sci-fi militar cinematográfico","Dieselpunk","Cyberpunk urbano","Fantasia tecnológica"],
+    ["Aço escurecido","Liga metálica fictícia","Cerâmica tecnológica","Metal cromado","Material fantástico"],
+    ["Preto e cobre","Cinza e laranja","Branco e azul","Violeta e prata","Verde e preto"],
+    ["Painéis lisos","Gravações no corpo externo","Padrões geométricos","Peças decorativas aparentes","Emblemas personalizados"],
+    ["Preto fosco","Cromado espelhado","Escovado industrial","Cerâmica acetinada","Metal envelhecido"],
+    ["Insígnia decorativa","Janela luminosa fictícia","Cristal ornamental","Painel holográfico","Revestimento estilizado"],
+    ["Halo luminoso","Trilhas de luz","Partículas suspensas","Névoa colorida","Reflexos prismáticos"],
+    ["Discreta e icônica","Industrial e severa","Elegante e misteriosa","Heroica e lendária","Experimental e excêntrica"]
+  ],
+  "Arma branca": [
+    ["Lâmina curva","Lâmina reta","Silhueta larga e imponente","Perfil fino e elegante","Formato fantástico assimétrico"],
+    ["Fogo na silhueta da lâmina","Eletricidade estilizada","Sombra envolvente","Luz celestial","Sem energia aparente"],
+    ["Histórico realista","Cyberpunk","Fantasia medieval","Samurai fantástico","Sci-fi"],
+    ["Aço damasco decorativo","Aço escurecido","Metal cromado","Cristal fantástico","Material fictício orgânico"],
+    ["Preto e carmesim","Prata e azul","Branco e dourado","Roxo e negro","Verde e bronze"],
+    ["Guarda minimalista","Runas gravadas","Filigranas ornamentais","Padrões na lâmina","Empunhadura esculpida"],
+    ["Polido espelhado","Fosco acetinado","Textura martelada","Pátina antiga","Brilho iridescente"],
+    ["Pedra preciosa no cabo","Guarda ornamentada","Inscrição simbólica","Pomo escultural","Detalhes luminosos fictícios"],
+    ["Rastro de luz ilustrativo","Pétalas ou partículas","Aura em torno da lâmina","Névoa fantástica","Faíscas decorativas"],
+    ["Nobre e cerimonial","Sombria e enigmática","Ágil e refinada","Antiga e lendária","Selvagem e fantástica"]
+  ]
+};
+const state = {category:"", name:"", answers:Array(10).fill(""), extraChoice:"", extraText:"", step:0};
+const titles = ["Categoria","Design principal","Energia ou efeito","Estilo artístico","Material predominante","Paleta de cores","Detalhamento","Acabamento","Elemento especial","Efeitos visuais","Personalidade","Extra opcional"];
+const $ = id => document.getElementById(id);
+const panel = $("panelContent");
+function questionData(i){const base=common[i];return {...base,options:state.category ? variants[state.category][i] : base.options};}
+function renderNav(){
+  $("stepList").innerHTML = titles.map((t,i)=>`<button class="step-link ${i===state.step?'active':''} ${isDone(i)?'done':''}" data-step="${i}" type="button" title="${t}"><span class="num">${i===11?'＋':String(i+1).padStart(2,'0')}</span><span>${t}</span></button>`).join("");
+  document.querySelectorAll(".step-link").forEach(b=>b.addEventListener("click",()=>{const n=Number(b.dataset.step);if(n<=state.step || canGoTo(n)){state.step=n;render();}}));
+}
+function isDone(i){if(i===0)return !!state.category;if(i>=1&&i<=10)return !!state.answers[i-1];if(i===11)return !!state.extraChoice;return false;}
+function completed(){return (state.category?1:0)+state.answers.filter(Boolean).length+(state.extraChoice?1:0);}
+function updateProgress(){
+  const pct=Math.round(completed()/12*100);$("progressPercent").textContent=pct+"%";$("progressBar").style.width=pct+"%";
+}
+function canGoTo(n){for(let i=0;i<n;i++){if(i===0&&!state.category)return false;if(i>0&&i<11&&!state.answers[i-1])return false;}return true;}
+function render(){
+  $("nextBtn").style.display="";
+  renderNav();updateProgress();
+  $("stepCount").innerHTML=String(state.step===0?0:state.step).padStart(2,"0")+` <span>/ 11</span>`;
+  $("backBtn").disabled=state.step===0;
+  $("nextBtn").textContent=state.step===11?"Ver resumo →":"Continuar →";
+  $("nextBtn").disabled=!stepValid();
+  if(state.step===0) renderCategory();
+  else if(state.step<=10) renderQuestion(state.step-1);
+  else renderExtra();
+}
+function renderCategory(){
+  $("stepKicker").textContent="CONFIGURAÇÃO INICIAL";$("stepTitle").textContent="Escolha sua categoria";
+  panel.innerHTML=`<p class="intro-copy">Primeiro, selecione o tipo de criação. O questionário adapta suas alternativas para combinar com a categoria escolhida.</p>
+  <div class="category-grid">
+    <button class="category-card ${state.category==='Arma de fogo'?'selected':''}" data-cat="Arma de fogo"><span class="symbol">⌁</span><b>Arma de fogo</b><small>Conceito visual de pistolas, rifles, revólveres e outras peças fictícias.</small></button>
+    <button class="category-card ${state.category==='Arma branca'?'selected':''}" data-cat="Arma branca"><span class="symbol">⚔</span><b>Arma branca</b><small>Conceito visual de espadas, katanas, adagas, lanças e machados.</small></button>
+  </div>
+  <label class="field-label" for="weaponName">NOME DO PROJETO (OPCIONAL)</label><input class="text-input" id="weaponName" maxlength="48" placeholder="Ex.: DarkSide" value="${escapeHtml(state.name)}">`;
+  panel.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{if(state.category!==b.dataset.cat)state.answers=Array(10).fill("");state.category=b.dataset.cat;render();}));
+  $("weaponName").addEventListener("input",e=>state.name=e.target.value);
+}
+function renderQuestion(i){
+  const q=questionData(i);$("stepKicker").textContent=q.kicker;$("stepTitle").textContent=q.title;
+  panel.innerHTML=`<p class="intro-copy">${q.desc}</p><div class="choice-grid">${q.options.map((o,j)=>`<button type="button" class="choice ${state.answers[i]===o?'selected':''}" data-choice="${j}"><span class="choice-index">${String(j+1).padStart(2,'0')}</span>${o}</button>`).join("")}</div>`;
+  panel.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{state.answers[i]=q.options[Number(b.dataset.choice)];render();}));
+}
+function renderExtra(){
+  $("stepKicker").textContent="TOQUE FINAL";$("stepTitle").textContent="Deseja adicionar um extra?";
+  panel.innerHTML=`<p class="intro-copy">Esta etapa é opcional. Acrescente um detalhe autoral ou finalize apenas com as escolhas anteriores.</p>
+  <div class="choice-grid">
+    <button class="choice ${state.extraChoice==='Não, sem extras'?'selected':''}" data-extra="Não, sem extras"><span class="choice-index">01</span>Não, sem extras<small>Manter o conceito conforme as respostas.</small></button>
+    <button class="choice ${state.extraChoice==='Sim, adicionar um extra'?'selected':''}" data-extra="Sim, adicionar um extra"><span class="choice-index">02</span>Sim, adicionar um extra<small>Descrever um detalhe personalizado.</small></button>
+  </div>
+  ${state.extraChoice==='Sim, adicionar um extra'?`<label class="field-label" for="extraText">DESCREVA SEU EXTRA</label><textarea class="text-area" id="extraText" maxlength="700" placeholder="Ex.: um brasão fictício, inscrições decorativas, uma paleta secundária...">${escapeHtml(state.extraText)}</textarea>`:""}
+  <div class="toast">O extra é livre e não altera as 10 perguntas principais.</div>`;
+  panel.querySelectorAll("[data-extra]").forEach(b=>b.addEventListener("click",()=>{state.extraChoice=b.dataset.extra;render();}));
+  const area=$("extraText");if(area)area.addEventListener("input",e=>state.extraText=e.target.value);
+}
+function renderSummary(){
+  $("stepKicker").textContent="PROJETO CONCLUÍDO";$("stepTitle").textContent="Resumo da criação";$("stepCount").innerHTML="✓ <span>/ 11</span>";
+  const rows=common.map((q,i)=>`<div class="summary-item"><span>${i+1}. ${q.title}</span><b>${escapeHtml(state.answers[i])}</b></div>`).join("");
+  panel.innerHTML=`<div class="summary-head"><small>${escapeHtml(state.category.toUpperCase())} · CONCEITO FICTÍCIO</small><h3>${escapeHtml(state.name.trim()||"Projeto sem nome")}</h3></div><div class="summary-grid">${rows}</div>
+  <div class="summary-extra"><b>Extra:</b> ${state.extraChoice==='Sim, adicionar um extra'?escapeHtml(state.extraText||"Extra selecionado, sem descrição."):"Nenhum extra adicionado."}</div>
+  <div class="toast" id="summaryToast" aria-live="polite"></div>
+  <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-primary" id="downloadBtn">Baixar ficha .txt ↓</button><button class="btn btn-quiet" id="copyBtn">Copiar ficha ⧉</button><button class="btn btn-quiet" id="restartBtn">Novo projeto ↻</button></div>`;
+  panel.insertAdjacentHTML("beforeend",`<label class="field-label" for="imgPrompt">IMAGEM DA SUA ARMA</label><p class="intro-copy">Escolha onde criar a imagem. O texto é copiado; lá, é só colar e enviar.</p><textarea class="text-area" id="imgPrompt" readonly></textarea><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px"><a class="btn btn-primary" id="gptBtn" data-ia="ChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Criar no ChatGPT ↗</a><a class="btn btn-primary" id="gemBtn" data-ia="Gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Criar no Gemini ↗</a></div><div class="toast" id="gptToast" aria-live="polite"></div>`);
+  const box=$("imgPrompt");box.value=imagePrompt();
+  panel.querySelectorAll("[data-ia]").forEach(b=>b.addEventListener("click",()=>{
+    const fail=()=>{box.select();$("gptToast").textContent="Não deu para copiar sozinho. Copie o texto selecionado.";};
+    navigator.clipboard?navigator.clipboard.writeText(box.value).then(()=>{$("gptToast").textContent="Texto copiado! Agora cole no "+b.dataset.ia+".";},fail):fail();
+  }));
+  $("downloadBtn").addEventListener("click",downloadSummary);$("copyBtn").addEventListener("click",copySummary);$("restartBtn").addEventListener("click",()=>{Object.assign(state,{category:"",name:"",answers:Array(10).fill(""),extraChoice:"",extraText:"",step:0});render();});
+  $("backBtn").disabled=false;$("nextBtn").style.display="none";
+}
+function stepValid(){if(state.step===0)return !!state.category;if(state.step>=1&&state.step<=10)return !!state.answers[state.step-1];return !!state.extraChoice;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function summaryText(){
+  const lines=["CUSTOM WEAPON STUDIO","FICHA DE CONCEITO VISUAL FICTÍCIO","",`Nome: ${state.name||"Projeto sem nome"}`,`Categoria: ${state.category}`,"",...common.map((q,i)=>`${i+1}. ${q.title}: ${state.answers[i]}`),"",`Extra: ${state.extraChoice}`,state.extraText?`Descrição do extra: ${state.extraText}`:""];
+  return lines.join("\n");
+}
+function imagePrompt(){
+  const extra=state.extraChoice==='Sim, adicionar um extra'&&state.extraText.trim();
+  return ["Crie uma ilustração de arte conceitual de uma arma totalmente fictícia, para um jogo de fantasia. Mostre somente o objeto, inteiro, em vista lateral, com fundo escuro e iluminação de estúdio.",
+    `Categoria: ${state.category}`,
+    ...common.map((q,i)=>`${q.title}: ${state.answers[i]}`),
+    extra?`Detalhe extra: ${extra}`:""].filter(Boolean).join("\n");
+}
+function toast(m){const t=$("summaryToast");if(t)t.textContent=m;}
+async function downloadSummary(){
+  const filename="ficha-custom-weapon-studio.txt",data=summaryText();
+  if(window.claude&&window.claude.use){
+    const d=await window.claude.use("downloads");
+    if(!d){toast("Download indisponível aqui. Use o botão Copiar ficha.");return;}
+    try{await d.save({filename,data});}catch(e){toast("O arquivo não foi salvo. Você pode copiar a ficha.");}
+    return;
+  }
+  const url=URL.createObjectURL(new Blob([data],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function copySummary(){
+  const data=summaryText();
+  const manual=()=>{const t=$("summaryToast");t.innerHTML="";const x=document.createElement("textarea");x.className="text-area";x.readOnly=true;x.value=data;t.appendChild(x);x.select();};
+  navigator.clipboard?navigator.clipboard.writeText(data).then(()=>toast("Ficha copiada!"),manual):manual();
+}
+$("backBtn").addEventListener("click",()=>{if(state.step>0){state.step--;render();}});
+$("nextBtn").addEventListener("click",()=>{
+  if(!stepValid())return;
+  if(state.step<11){state.step++;render();}
+  else {renderSummary();$("nextBtn").style.display="none";}
+});
+render();
+</script>
+<script>
+  (() => {
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mouse = { x: -999, y: -999 };
+    let w, h, dots = [], sparks = [];
+
+    function resize() {
+      const r = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      canvas.width = w * r; canvas.height = h * r;
+      ctx.setTransform(r, 0, 0, r, 0, 0);
+      const n = Math.min(90, Math.floor(w * h / 14000));
+      dots = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35
+      }));
+      if (calm) draw();
+    }
+
+    function line(a, b, max, color) {
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d > max) return;
+      ctx.strokeStyle = `rgba(${color},${(1 - d / max) * .35})`;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      dots.forEach((p, i) => {
+        p.x = (p.x + p.vx + w) % w; p.y = (p.y + p.vy + h) % h;
+        ctx.fillStyle = 'rgba(190,175,255,.7)';
+        ctx.fillRect(p.x, p.y, 2, 2);
+        for (let j = i + 1; j < dots.length; j++) line(p, dots[j], 110, '150,130,255');
+        line(p, mouse, 170, '80,220,255');
+      });
+      sparks = sparks.filter(s => s.life > 0);
+      sparks.forEach(s => {
+        s.x += s.vx; s.y += s.vy; s.vy += .08; s.life -= .022;
+        ctx.fillStyle = `hsla(${s.hue},100%,70%,${Math.max(s.life, 0)})`;
+        ctx.fillRect(s.x, s.y, 3, 3);
+      });
+    }
+
+    function burst(x, y, n) {
+      if (calm) return;
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, v = 1 + Math.random() * 4;
+        sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, life: 1, hue: 190 + Math.random() * 90 });
+      }
+    }
+
+    // Som opcional (começa desligado)
+    let audio, sound = false;
+    const soundBtn = document.getElementById('fxSound');
+    soundBtn.addEventListener('click', () => {
+      sound = !sound;
+      soundBtn.textContent = sound ? '🔊 Som' : '🔇 Som';
+      soundBtn.setAttribute('aria-pressed', sound);
+      if (sound) { audio = audio || new AudioContext(); audio.resume(); }
+    });
+    function blip(freq) {
+      if (!sound) return;
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = freq; g.gain.value = .04;
+      g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .12);
+      o.connect(g).connect(audio.destination);
+      o.start(); o.stop(audio.currentTime + .12);
+    }
+
+    addEventListener('pointermove', e => {
+      mouse.x = e.clientX; mouse.y = e.clientY;
+      document.querySelectorAll('.panel,.sidebar').forEach(el => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // Captura o clique antes que o app.js troque o conteúdo
+    document.addEventListener('click', e => {
+      const hit = e.target.closest('button, label, #panelContent > * > *');
+      if (!hit) return;
+      if (e.clientX || e.clientY) burst(e.clientX, e.clientY, 22);
+      blip(hit.id === 'backBtn' ? 330 : 560);
+    }, true);
+
+    // Animação ao trocar de etapa
+    const title = document.getElementById('stepTitle');
+    const content = document.getElementById('panelContent');
+    let last = title.textContent;
+    new MutationObserver(() => {
+      if (title.textContent === last) return;
+      last = title.textContent;
+      content.classList.remove('fx-in'); void content.offsetWidth; content.classList.add('fx-in');
+    }).observe(title, { childList: true, characterData: true, subtree: true });
+
+    // Comemoração ao chegar a 100%
+    const percent = document.getElementById('progressPercent');
+    let done = false;
+    new MutationObserver(() => {
+      const now = parseInt(percent.textContent, 10) >= 100;
+      if (now && !done) {
+        [0, 250, 500, 750].forEach(t => setTimeout(() => {
+          burst(Math.random() * w, h * (.2 + Math.random() * .4), 70);
+          blip(500 + t / 2);
+        }, t));
+      }
+      done = now;
+    }).observe(percent, { childList: true, characterData: true, subtree: true });
+
+    addEventListener('resize', resize);
+    resize();
+    if (!calm) (function loop() { draw(); requestAnimationFrame(loop); })();
+  })();
+  </script>
+<script>
+(() => {
+  // Trilha original gerada no navegador (Web Audio)
+  const btn=document.getElementById('fxMusic');
+  let ac,out,noise,timer,next=0,step=0;
+  const roots=[73.42,58.27,87.31,65.41];
+  function tone(f,t,len,type,vol,cut){
+    const o=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter();
+    o.type=type;o.frequency.value=f;lp.frequency.value=cut;
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len);
+    o.connect(lp).connect(g).connect(out);o.start(t);o.stop(t+len);
+  }
+  function hit(t,len,freq,vol){
+    const n=ac.createBufferSource(),g=ac.createGain(),hp=ac.createBiquadFilter();
+    n.buffer=noise;hp.type='highpass';hp.frequency.value=freq;
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+    n.connect(hp).connect(g).connect(out);n.start(t);n.stop(t+len);
+  }
+  function play(i,t){
+    const r=roots[Math.floor(i/16)%4],s=i%16;
+    if(s===0)[2,3,4].forEach(m=>tone(r*m,t,3.1,'sawtooth',.035,900));
+    if(s%2===0)tone(r,t,.24,'square',.09,500);
+    if(s===0||s===8||s===10)tone(55,t,.18,'sine',.5,200);
+    if(s===4||s===12)hit(t,.16,1500,.18);
+    if(s%2===0)hit(t,.04,7000,.07);
+    if(s%3===0)tone(r*[8,9.51,12][(s/3)%3],t,.3,'triangle',.05,3000);
+  }
+  function tick(){while(next<ac.currentTime+.2){play(step++,next);next+=.2;}}
+  function stop(){clearInterval(timer);timer=null;if(out){out.disconnect();out=null;}btn.textContent='🎵 Música';btn.setAttribute('aria-pressed','false');}
+  btn.addEventListener('click',()=>{
+    if(timer)return stop();
+    ac=ac||new AudioContext();ac.resume();
+    if(!noise){noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+    out=ac.createGain();out.gain.value=.5;out.connect(ac.destination);
+    next=ac.currentTime+.05;step=0;timer=setInterval(tick,50);
+    btn.textContent='⏸ Música';btn.setAttribute('aria-pressed','true');
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)stop();});
+})();
+</script>
+
+</body></html>
